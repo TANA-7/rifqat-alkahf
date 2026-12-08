@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>رفقة الكهف | يقظة || المصلحون</title>
+  <meta name="theme-color" content="#0B2036">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <img class="logo" src="assets/logo.png" alt="شعار يقظة">
+    <div>
+      <h1>رِفْقَةُ الكَهْف 🌿</h1>
+      <p class="org">يقظة || المصلحون</p>
+    </div>
+  </header>
+  <nav class="tabs" aria-label="التنقل">
+    <button id="tabMine" class="tab on" data-view="mine">جدولي</button>
+    <button id="tabBoard" class="tab" data-view="board">لوحة المتصدرين</button>
+  </nav>
+
+  <main>
+    <!-- القسم الأول: جدولي -->
+    <section id="view-mine">
+      <div id="welcome" class="card" hidden>
+        <h2>مرحبًا بك في رفقة الكهف 🌿</h2>
+        <p class="lead">رحلة من الصحبة والحفظ والمراجعة، نعين فيها بعضنا على الثبات مع كتاب الله.</p>
+        <form id="signupForm" novalidate>
+          <label for="inName">اسم المشارك</label>
+          <input id="inName" autocomplete="off" maxlength="40">
+          <label for="inBuddy">اسم رفيق الحفظ</label>
+          <input id="inBuddy" autocomplete="off" maxlength="40">
+          <p id="formError" class="error" role="alert"></p>
+          <button class="btn" type="submit">ابدأ رحلتك</button>
+        </form>
+      </div>
+
+      <div id="tracker" hidden>
+        <div class="card">
+          <p class="kicker">رحلة حفظ سورة الكهف</p>
+          <div class="pair">
+            <div><small>المشارك</small><b id="vName"></b></div>
+            <div><small>رفيق الحفظ</small><b id="vBuddy"></b></div>
+          </div>
+          <div class="bars">
+            <div class="bar-row"><span>إنجازي</span><div class="bar"><i id="barMine"></i></div><em id="pctMine">0%</em></div>
+            <div class="bar-row"><span>إنجاز رفيقي</span><div class="bar"><i id="barBuddy"></i></div><em id="pctBuddy">0%</em></div>
+            <div class="bar-row total"><span>الثنائي معًا</span><div class="bar"><i id="barPair"></i></div><em id="pctPair">0%</em></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <table class="grid">
+            <thead><tr><th>الأسبوع</th><th>إنجازي</th><th>إنجاز رفيقي</th></tr></thead>
+            <tbody id="weeksBody"></tbody>
+          </table>
+          <p class="hint">يُحتسب الأسبوع مكتملًا للثنائي عند اكتمال الإنجازين معًا.</p>
+          <button id="btnExport" class="btn" type="button">تنزيل جدول الإنجاز كصورة</button>
+          <div id="exportResult" class="result" hidden>
+            <img id="exportPreview" alt="معاينة صورة الإنجاز">
+            <div class="row">
+              <button id="btnDownload" class="btn" type="button">تنزيل الصورة</button>
+              <button id="btnShare" class="btn ghost" type="button" hidden>مشاركة الصورة</button>
+            </div>
+          </div>
+        </div>
+
+        <details class="card settings">
+          <summary>الإعدادات</summary>
+          <form id="editForm" novalidate>
+            <label for="edName">اسم المشارك</label>
+            <input id="edName" maxlength="40">
+            <label for="edBuddy">اسم رفيق الحفظ</label>
+            <input id="edBuddy" maxlength="40">
+            <p id="editError" class="error" role="alert"></p>
+            <button class="btn" type="submit">حفظ الأسماء</button>
+          </form>
+          <div class="danger">
+            <button id="btnReset" class="btn ghost" type="button">إعادة ضبط الجدول</button>
+            <div id="resetConfirm" hidden>
+              <p>سيتم حذف الأسماء وكل الإنجازات من هذا الجهاز. هل أنت متأكد؟</p>
+              <div class="row">
+                <button id="btnResetYes" class="btn warn" type="button">نعم، أعد الضبط</button>
+                <button id="btnResetNo" class="btn ghost" type="button">إلغاء</button>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- القسم الثاني: لوحة المتصدرين -->
+    <section id="view-board" hidden>
+      <div class="card">
+        <p class="kicker">لوحة المتصدرين</p>
+        <p id="weekText" class="lead"></p>
+        <div id="weekDots" class="dots" aria-hidden="true"></div>
+      </div>
+      <ol id="boardList" class="board"></ol>
+      <p class="quote">كل خطوة في الحفظ إنجاز، وكل مراجعة طريق إلى الثبات.</p>
+    </section>
+  </main>
+
+  <footer><p>رفقةٌ تعينك على الحفظ، وصحبةٌ تعينك على الثبات.</p></footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <!-- عنصر التصدير: خارج الشاشة، يُلتقط كصورة فقط -->
+  <div id="exportStage" aria-hidden="true"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="js/logo.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/leaderboard.js"></script>
+  <script src="js/export.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
